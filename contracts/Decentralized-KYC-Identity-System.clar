@@ -279,3 +279,66 @@
     false
   )
 )
+
+(define-map verification-history
+  { history-id: uint }
+  {
+    user: principal,
+    action: (string-ascii 20),
+    actor: principal,
+    timestamp: uint,
+    old-status: uint,
+    new-status: uint,
+    metadata: (string-ascii 100)
+  }
+)
+
+(define-data-var next-history-id uint u1)
+
+(define-private (record-verification-event (user principal) (action (string-ascii 20)) (old-status uint) (new-status uint) (metadata (string-ascii 100)))
+  (let ((history-id (var-get next-history-id)))
+    (map-set verification-history
+      { history-id: history-id }
+      {
+        user: user,
+        action: action,
+        actor: tx-sender,
+        timestamp: stacks-block-height,
+        old-status: old-status,
+        new-status: new-status,
+        metadata: metadata
+      }
+    )
+    (var-set next-history-id (+ history-id u1))
+    (ok history-id)
+  )
+)
+
+(define-public (get-verification-history (user principal) (limit uint))
+  (let ((max-limit (if (> limit u50) u50 limit)))
+    (ok (list))
+  )
+)
+
+(define-private (get-history-id (n uint))
+  n
+)
+
+(define-private (is-user-history (history-id uint) (target-user principal))
+  (match (map-get? verification-history { history-id: history-id })
+    history-data (is-eq (get user history-data) target-user)
+    false
+  )
+)
+
+(define-private (get-history-entry (history-id uint))
+  (map-get? verification-history { history-id: history-id })
+)
+
+(define-read-only (get-total-history-entries)
+  (- (var-get next-history-id) u1)
+)
+
+(define-read-only (get-history-entry-by-id (history-id uint))
+  (map-get? verification-history { history-id: history-id })
+)
