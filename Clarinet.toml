@@ -9,6 +9,11 @@ requirements = []
 path = 'contracts/Decentralized-KYC-Identity-System.clar'
 clarity_version = 3
 epoch = 3.1
+
+[contracts.identity-delegation]
+path = 'contracts/identity-delegation.clar'
+clarity_version = 3
+epoch = 3.1
 [repl.analysis]
 passes = ['check_checker']
 
