@@ -1,0 +1,41 @@
+[project]
+name = 'Decentralized-KYC-Identity-System'
+description = ''
+authors = []
+telemetry = true
+cache_dir = '.\.cache'
+requirements = []
+[contracts.Decentralized-KYC-Identity-System]
+path = 'contracts/Decentralized-KYC-Identity-System.clar'
+clarity_version = 3
+epoch = 3.1
+
+[contracts.identity-delegation]
+path = 'contracts/identity-delegation.clar'
+clarity_version = 3
+epoch = 3.1
+
+[contracts.identity-reputation]
+path = 'contracts/identity-reputation.clar'
+clarity_version = 3
+epoch = 3.1
+[contracts.identity-recovery]
+path = 'contracts/identity-recovery.clar'
+clarity_version = 3
+epoch = 3.1
+[contracts.identity-challenges]
+path = 'contracts/identity-challenges.clar'
+clarity_version = 3
+epoch = 3.1
+[repl.analysis]
+passes = ['check_checker']
+
+[repl.analysis.check_checker]
+strict = false
+trusted_sender = false
+trusted_caller = false
+callee_filter = false
+
+[repl.remote_data]
+enabled = false
+api_url = 'https://api.hiro.so'
